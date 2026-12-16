@@ -6,7 +6,9 @@ import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 public class MemoryController {
@@ -37,18 +39,61 @@ public class MemoryController {
 
     Button[] buttons1 = new Button[12];
     List<Button> buttons;
+    List<Image> frontImages = new ArrayList<>();
+    Image backImage;
+    private Button firstClicked = null;
+    private Button secondClicked = null;
 
-    public void initialize() { // Or inside your start(Stage stage) method
-        Image back = new Image(getClass().getResourceAsStream("cardImages/backImage.png"));
-        ImageView imageView = new ImageView(back);
-        imageView.setFitWidth(80);
-        imageView.setFitHeight(100);
-        imageView.setPreserveRatio(false);
+    @FXML
+    public void initialize() {
+        backImage = new Image(getClass().getResourceAsStream("cardImages/backImage.png"));
+
         buttons1 = new Button[] {bt0, bt1, bt2, bt3, bt4, bt5, bt6, bt7, bt8, bt9, bt10, bt11};
         buttons = Arrays.asList(buttons1);
-        for (int i = 0; i < 12; i++){
-            Button gumb = buttons.get(i);
-            gumb.setGraphic(imageView);
+
+        String[] imageNames = {"image1.png", "image2.png", "image3.png", "image4.png", "image5.png", "image6.png"};
+        for (String name : imageNames) {
+            Image img = new Image(getClass().getResourceAsStream("cardImages/" + name));
+            frontImages.add(img);
+            frontImages.add(img);
         }
+
+        Collections.shuffle(frontImages);
+        for (int i = 0; i < 12; i++) {
+            Button gumb = buttons.get(i);
+
+            // Set the initial back image
+            gumb.setGraphic(createCardView(backImage));
+
+            // 3. Store the button's assigned front image directly inside the button
+            gumb.setUserData(frontImages.get(i));
+
+            // 4. Handle the click event
+            gumb.setOnAction(event -> cardClick(gumb));
+        }
+    }
+    private void cardClick(Button clickedButton) {
+        // Retrieve the assigned front image from the clicked button
+        Image frontImage = (Image) clickedButton.getUserData();
+
+        // Swap the graphic to show the front
+        clickedButton.setGraphic(createCardView(frontImage));
+
+        if (firstClicked == null){
+            firstClicked = clickedButton;
+        }
+        else{
+            secondClicked = clickedButton;
+        }
+
+    }
+
+    // Helper method to avoid repeating sizing code
+    private ImageView createCardView(Image image) {
+        ImageView view = new ImageView(image);
+        view.setFitWidth(80);
+        view.setFitHeight(100);
+        view.setPreserveRatio(false);
+        return view;
     }
 }

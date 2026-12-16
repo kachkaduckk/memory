@@ -85,7 +85,6 @@ public class MemoryController {
         else{
             secondClicked = clickedButton;
         }
-
     }
 
     // Helper method to avoid repeating sizing code
@@ -95,5 +94,14 @@ public class MemoryController {
         view.setFitHeight(100);
         view.setPreserveRatio(false);
         return view;
+    }
+
+    private boolean checkMatch(Button frst, Button scnd){
+        if(firstClicked.getUserData().equals(secondClicked.getUserData())){
+            return true;
+        }
+        else{
+            return false;
+        }
     }
 }

@@ -1,5 +1,6 @@
 package com.example.memory;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -46,7 +47,7 @@ public class MemoryController {
 
     @FXML
     public void initialize() {
-        backImage = new Image(getClass().getResourceAsStream("cardImages/backImage.png"));
+        backImage = new Image(getClass().getResourceAsStream("cardImages/backImage2.png"));
 
         buttons1 = new Button[] {bt0, bt1, bt2, bt3, bt4, bt5, bt6, bt7, bt8, bt9, bt10, bt11};
         buttons = Arrays.asList(buttons1);
@@ -82,8 +83,20 @@ public class MemoryController {
         if (firstClicked == null){
             firstClicked = clickedButton;
         }
-        else{
+        else if(secondClicked == null){
             secondClicked = clickedButton;
+        }
+        else{
+            if (!checkMatch(firstClicked, secondClicked)){
+                firstClicked.setGraphic(createCardView(backImage));
+                secondClicked.setGraphic(createCardView(backImage));
+                firstClicked = clickedButton;
+                secondClicked = null;
+            }
+            else{
+                firstClicked = clickedButton;
+                secondClicked = null;
+            }
         }
     }
 
@@ -97,11 +110,27 @@ public class MemoryController {
     }
 
     private boolean checkMatch(Button frst, Button scnd){
-        if(firstClicked.getUserData().equals(secondClicked.getUserData())){
+        if(frst.getUserData().equals(scnd.getUserData())){
             return true;
         }
         else{
             return false;
+        }
+    }
+    @FXML
+    private void restartButton(ActionEvent e){
+        Collections.shuffle(frontImages);
+        for (int i = 0; i < 12; i++) {
+            Button gumb = buttons.get(i);
+
+            // Set the initial back image
+            gumb.setGraphic(createCardView(backImage));
+
+            // 3. Store the button's assigned front image directly inside the button
+            gumb.setUserData(frontImages.get(i));
+
+            // 4. Handle the click event
+            gumb.setOnAction(event -> cardClick(gumb));
         }
     }
 }

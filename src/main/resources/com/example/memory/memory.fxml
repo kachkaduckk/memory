@@ -4,21 +4,21 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="502.0" prefWidth="616.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.memory.MemoryController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="620.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.memory.MemoryController">
    <children>
-      <Button fx:id="bt0" layoutX="38.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt1" layoutX="125.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt2" layoutX="213.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt3" layoutX="300.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt4" layoutX="38.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt5" layoutX="125.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt6" layoutX="213.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt7" layoutX="300.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt8" layoutX="38.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt9" layoutX="125.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt10" layoutX="213.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button fx:id="bt11" layoutX="300.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" text="Button" />
-      <Button layoutX="412.0" layoutY="51.0" mnemonicParsing="false" prefHeight="60.0" prefWidth="170.0" text="RESTART">
+      <Button fx:id="bt0" layoutX="38.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt1" layoutX="125.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt2" layoutX="213.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt3" layoutX="300.0" layoutY="31.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt4" layoutX="38.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt5" layoutX="125.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt6" layoutX="213.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt7" layoutX="300.0" layoutY="137.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt8" layoutX="38.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt9" layoutX="125.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt10" layoutX="213.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button fx:id="bt11" layoutX="300.0" layoutY="245.0" mnemonicParsing="false" prefHeight="100.0" prefWidth="81.0" />
+      <Button layoutX="412.0" layoutY="51.0" mnemonicParsing="false" onAction="#restartButton" prefHeight="60.0" prefWidth="170.0" text="RESTART">
          <font>
             <Font name="System Bold" size="24.0" />
          </font>

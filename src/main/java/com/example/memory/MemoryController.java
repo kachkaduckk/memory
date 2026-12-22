@@ -37,6 +37,8 @@ public class MemoryController {
     private Button bt10;
     @FXML
     private Button bt11;
+    @FXML
+    private Button rstBt;
 
     Button[] buttons1 = new Button[12];
     List<Button> buttons;
@@ -61,50 +63,49 @@ public class MemoryController {
 
         Collections.shuffle(frontImages);
         for (int i = 0; i < 12; i++) {
-            Button gumb = buttons.get(i);
+            Button button = buttons.get(i);
 
             // Set the initial back image
-            gumb.setGraphic(createCardView(backImage));
+            button.setGraphic(createCardView(backImage));
 
             // 3. Store the button's assigned front image directly inside the button
-            gumb.setUserData(frontImages.get(i));
+            button.setUserData(frontImages.get(i));
 
             // 4. Handle the click event
-            gumb.setOnAction(event -> cardClick(gumb));
+            button.setOnAction(event -> cardClick(button));
         }
     }
     private void cardClick(Button clickedButton) {
-        // Retrieve the assigned front image from the clicked button
         Image frontImage = (Image) clickedButton.getUserData();
-
-        // Swap the graphic to show the front
         clickedButton.setGraphic(createCardView(frontImage));
-
-        if (firstClicked == null){
-            firstClicked = clickedButton;
-        }
-        else if(secondClicked == null){
-            secondClicked = clickedButton;
+        if (!clickedButton.equals(rstBt)) {
+            if (firstClicked == null) {
+                firstClicked = clickedButton;
+            } else if (secondClicked == null) {
+                secondClicked = clickedButton;
+            } else {
+                if (!checkMatch(firstClicked, secondClicked)) {
+                    firstClicked.setGraphic(createCardView(backImage));
+                    secondClicked.setGraphic(createCardView(backImage));
+                    firstClicked = clickedButton;
+                    secondClicked = null;
+                } else {
+                    firstClicked = clickedButton;
+                    secondClicked = null;
+                }
+            }
         }
         else{
-            if (!checkMatch(firstClicked, secondClicked)){
-                firstClicked.setGraphic(createCardView(backImage));
-                secondClicked.setGraphic(createCardView(backImage));
-                firstClicked = clickedButton;
-                secondClicked = null;
-            }
-            else{
-                firstClicked = clickedButton;
-                secondClicked = null;
-            }
+            firstClicked = null;
+            secondClicked = null;
         }
     }
 
-    // Helper method to avoid repeating sizing code
+
     private ImageView createCardView(Image image) {
         ImageView view = new ImageView(image);
-        view.setFitWidth(80);
-        view.setFitHeight(100);
+        view.setFitWidth(90);
+        view.setFitHeight(90);
         view.setPreserveRatio(false);
         return view;
     }
@@ -117,20 +118,18 @@ public class MemoryController {
             return false;
         }
     }
+
     @FXML
     private void restartButton(ActionEvent e){
         Collections.shuffle(frontImages);
         for (int i = 0; i < 12; i++) {
-            Button gumb = buttons.get(i);
+            Button button = buttons.get(i);
 
-            // Set the initial back image
-            gumb.setGraphic(createCardView(backImage));
+            button.setGraphic(createCardView(backImage));
 
-            // 3. Store the button's assigned front image directly inside the button
-            gumb.setUserData(frontImages.get(i));
+            button.setUserData(frontImages.get(i));
 
-            // 4. Handle the click event
-            gumb.setOnAction(event -> cardClick(gumb));
+            button.setOnAction(event -> cardClick(button));
         }
     }
 }

@@ -65,13 +65,10 @@ public class MemoryController {
         for (int i = 0; i < 12; i++) {
             Button button = buttons.get(i);
 
-            // Set the initial back image
             button.setGraphic(createCardView(backImage));
 
-            // 3. Store the button's assigned front image directly inside the button
             button.setUserData(frontImages.get(i));
 
-            // 4. Handle the click event
             button.setOnAction(event -> cardClick(button));
         }
     }
